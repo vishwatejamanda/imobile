@@ -45,17 +45,15 @@ struct ICICIBadgeLogo: View {
     var size: CGFloat = 34
 
     var body: some View {
-        ZStack {
-            Circle()
-                .fill(Color.white)
-                .frame(width: size, height: size)
-            Circle()
-                .stroke(ICICITheme.orange, lineWidth: size * 0.09)
-                .frame(width: size * 0.84, height: size * 0.84)
-            Text("i")
-                .font(.system(size: size * 0.56, weight: .black, design: .serif))
-                .italic()
-                .foregroundColor(ICICITheme.burgundy)
-        }
+        Image("ICICILogo")
+            .resizable()
+            .scaledToFill()
+            .frame(width: size, height: size)
+            .clipShape(RoundedRectangle(cornerRadius: size * 0.24, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: size * 0.24, style: .continuous)
+                    .stroke(Color.white.opacity(0.65), lineWidth: 1)
+            )
+            .shadow(color: .black.opacity(0.15), radius: 2, y: 1)
     }
 }

@@ -87,7 +87,7 @@ struct QuickPayContact: Identifiable {
 @MainActor
 final class BankViewModel: ObservableObject {
     private static let balanceStorageKey = "icici_local_balance_v2"
-    private static let transactionsStorageKey = "icici_local_transactions_v3"
+    private static let transactionsStorageKey = "icici_local_transactions_v4"
     private static let passcodeStorageKey = "icici_local_passcode_v1"
 
     @Published var isAuthenticated: Bool = false
