@@ -86,8 +86,8 @@ struct QuickPayContact: Identifiable {
 
 @MainActor
 final class BankViewModel: ObservableObject {
-    private static let balanceStorageKey = "icici_local_balance_v1"
-    private static let transactionsStorageKey = "icici_local_transactions_v1"
+    private static let balanceStorageKey = "icici_local_balance_v2"
+    private static let transactionsStorageKey = "icici_local_transactions_v2"
     private static let passcodeStorageKey = "icici_local_passcode_v1"
 
     @Published var isAuthenticated: Bool = false
@@ -111,7 +111,7 @@ final class BankViewModel: ObservableObject {
         branchName: "ICICI BANK LIMITED - KONDAPUR",
         branchAddress: "DOOR NO 2-92-2/9, STONERIDGE CENTER, OPP. GOOGLE, MAIN ROAD, KONDAPUR, HYDERABAD, TS, IN, 500033",
         holderAddress: "1-86/2, KUSUMANCHI, KHAMMAM, TELANGANA - INDIA - 507159",
-        statementPeriod: "08 Jun 2026 - 08 Dec 2026",
+        statementPeriod: "10 Jun 2026 - 11 Dec 2026",
         customerId: "004001665644",
         demoMPIN: "0505",
         demoPassword: "icici@2026"

@@ -1,12 +1,35 @@
 import Foundation
 
 enum SampleStatementData {
-    /// Transactions from ICICI Bank Statement (08 Jun 2026 - 08 Dec 2026) for A/C 004001665644,
-    /// ordered newest-first for the iMobile Pay passbook view.
-    static let transactions: [BankTransaction] = [
-        BankTransaction(serialNumber: 78, date: "06.12.2026", title: "SATYA NAMDULA", remarks: "UPI/VURA SATYA/XXvura@ybl/Payment fr/HDFC BANK/729608925760/YBL1eccd25ae8bf419484c2a916b9c2272e", amount: 35700.00, balanceAfter: 5501.61),
+    /// Combined ICICI Bank Statement (Credits + Debits, Jun 2026 - Dec 2026) for A/C 004001665644,
+    /// interleaved chronologically newest-first for the iMobile Pay passbook view.
+    static let transactions: [BankTransaction] = {
+        let all = creditAndMarkedTransactions + SampleDebitDataPart1.transactions + SampleDebitDataPart2.transactions
+        return all.sorted { lhs, rhs in
+            let lKey = sortKey(for: lhs.date)
+            let rKey = sortKey(for: rhs.date)
+            if lKey != rKey {
+                return lKey > rKey
+            }
+            return lhs.serialNumber > rhs.serialNumber
+        }
+    }()
+
+    private static func sortKey(for dateString: String) -> Int {
+        let parts = dateString.split(separator: ".")
+        guard parts.count == 3,
+              let day = Int(parts[0]),
+              let month = Int(parts[1]),
+              let year = Int(parts[2]) else {
+            return 0
+        }
+        return year * 10000 + month * 100 + day
+    }
+
+    private static let creditAndMarkedTransactions: [BankTransaction] = [
+        BankTransaction(serialNumber: 78, date: "06.12.2026", title: "SATYA NAMDULA", remarks: "UPI/VURA SATYA/XXvura@ybl/Payment fr/HDFC BANK/729608925760/YBL1eccd25ae8bf419484c2a916b9c2272e", amount: 35700.00, balanceAfter: 5501.61, type: .debit),
         BankTransaction(serialNumber: 77, date: "01.12.2026", title: "MICRON LIMITED", remarks: "NEFT-CITIN26738186246-MICRON LIMITED SERVICES LIMITED-02743853 SALARY NOV b5aa05b70d", amount: 41900.00, balanceAfter: 41900.00),
-        BankTransaction(serialNumber: 76, date: "29.11.2026", title: "PADMA MAND", remarks: "UPI/PADMA MAND/XX7596@axl/Payment fr/State Bank/027463130786/AXL967052972501475c9a7bcf9432466dc6", amount: 5000.00, balanceAfter: 5000.00),
+        BankTransaction(serialNumber: 76, date: "29.11.2026", title: "PADMA MAND", remarks: "UPI/PADMA MAND/XX7596@axl/Payment fr/State Bank/027463130786/AXL967052972501475c9a7bcf9432466dc6", amount: 5000.00, balanceAfter: 5000.00, type: .debit),
         BankTransaction(serialNumber: 75, date: "27.11.2026", title: "Vatsa Chai", remarks: "UPI/Vatsa Chai/XX8152@ybl/Payment fr/AIRTEL PAY/132649249944/YBL5b7fb9fdbee8452b991c7190455ff2c2", amount: 280.00, balanceAfter: 280.96),
         BankTransaction(serialNumber: 74, date: "25.11.2026", title: "SATLA VIVE", remarks: "UPI/SATLA VIVE/XXek-1@okaxis/UPI/UNION BANK/669594376190/AXI97259acddd1c4248be7b2b1c6e6ddb5d", amount: 500.00, balanceAfter: 500.55),
         BankTransaction(serialNumber: 73, date: "25.11.2026", title: "SATLA VIVE", remarks: "UPI/SATLA VIVE/XXek-1@okaxis/UPI/UNION BANK/669531136273/AXI8e5b291c390343e087b726dc7c34ff6c", amount: 6500.00, balanceAfter: 6500.55),

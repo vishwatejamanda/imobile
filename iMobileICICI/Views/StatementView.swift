@@ -4,17 +4,19 @@ struct StatementView: View {
     @EnvironmentObject private var bankVM: BankViewModel
     @State private var searchText: String = ""
     @State private var selectedChannel: TransactionChannel? = nil
+    @State private var selectedType: TransactionType? = nil
     @State private var selectedTransaction: BankTransaction?
 
     private var filteredTransactions: [BankTransaction] {
         bankVM.transactions.filter { tx in
             let matchesChannel = selectedChannel == nil || tx.channel == selectedChannel
+            let matchesType = selectedType == nil || tx.type == selectedType
             let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
             let matchesSearch = query.isEmpty ||
                 tx.title.localizedCaseInsensitiveContains(query) ||
                 tx.remarks.localizedCaseInsensitiveContains(query) ||
                 tx.date.localizedCaseInsensitiveContains(query)
-            return matchesChannel && matchesSearch
+            return matchesChannel && matchesType && matchesSearch
         }
     }
 
@@ -145,12 +147,19 @@ struct StatementView: View {
     private var channelFilterBar: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
-                filterChip(title: "All", isSelected: selectedChannel == nil) {
+                filterChip(title: "All", isSelected: selectedType == nil && selectedChannel == nil) {
+                    selectedType = nil
                     selectedChannel = nil
+                }
+                filterChip(title: "Credit", isSelected: selectedType == .credit) {
+                    selectedType = selectedType == .credit ? nil : .credit
+                }
+                filterChip(title: "Debit", isSelected: selectedType == .debit) {
+                    selectedType = selectedType == .debit ? nil : .debit
                 }
                 ForEach(TransactionChannel.allCases, id: \.self) { channel in
                     filterChip(title: channel.rawValue, isSelected: selectedChannel == channel) {
-                        selectedChannel = channel
+                        selectedChannel = selectedChannel == channel ? nil : channel
                     }
                 }
             }
