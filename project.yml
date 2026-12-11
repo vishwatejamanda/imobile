@@ -1,0 +1,40 @@
+name: iMobileICICI
+options:
+  bundleIdPrefix: com.icici.demo
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "15.4"
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    TARGETED_DEVICE_FAMILY: "1"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    PRODUCT_NAME: "iMobile Pay"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGNING_ALLOWED: "NO"
+    CODE_SIGNING_REQUIRED: "NO"
+    CODE_SIGN_IDENTITY: ""
+
+targets:
+  iMobileICICI:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: iMobileICICI
+    settings:
+      base:
+        INFOPLIST_FILE: iMobileICICI/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.icici.demo.imobile
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: "NO"
+schemes:
+  iMobileICICI:
+    build:
+      targets:
+        iMobileICICI: all
+    archive:
+      config: Release
